@@ -8,11 +8,11 @@ export default function Home() {
       <Navbar animated={true} />
       <AboutSection />
 
-      {/* <div className="bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-50 border-t border-neutral-900">
+      <div className="bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-50 border-t border-neutral-900">
         <main className="max-w-8xl mx-auto px-6 sm:px-12 md:px-24">
           <DailyDrawingCalendarSection />
         </main>
-      </div> */}
+      </div>
     </>
   );
 }

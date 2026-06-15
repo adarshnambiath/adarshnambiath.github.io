@@ -41,9 +41,9 @@ export function DailyDrawingClient({
 }: {
   items: DailyDrawing[];
 }) {
-  console.log("DailyDrawingClient rendered");
-console.log(items.length);
-console.log(items[0]);
+//   console.log("DailyDrawingClient rendered");
+// console.log(items.length);
+// console.log(items[0]);
   const [selectedDrawing, setSelectedDrawing] =
     useState<DailyDrawing | null>(null);
 
