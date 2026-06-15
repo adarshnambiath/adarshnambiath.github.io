@@ -254,10 +254,11 @@ const isFavorite =
   ${
     isFavorite
       ? `
-        bg-blue-300
-        text-black
-        hover:bg-blue-400
+        bg-blue-400
+        text-white
+        hover:bg-blue-300
         shadow-md
+        border-none
       `
       : hasDrawing
       ? `

@@ -85,11 +85,11 @@ export function AboutSection() {
           <h1
             className="
               text-white
-              text-5xl
-              md:text-7xl
-              lg:text-8xl
-              font-medium
-              tracking-[-0.04em]
+              text-6xl
+              md:text-6xl
+              lg:text-7xl
+              font-thin
+              tracking-[-0.005em]
             "
           >
             ADARSH NAMBIATH
