@@ -250,12 +250,13 @@ const isFavorite =
   border
   transition-all
   duration-200
+  hover:cursor-pointer
   ${
     isFavorite
       ? `
         bg-blue-300
         text-black
-        hover:bg-blue-500
+        hover:bg-blue-400
         shadow-md
       `
       : hasDrawing
@@ -263,7 +264,7 @@ const isFavorite =
         bg-neutral-200
         text-black
         border-neutral-300
-        hover:bg-neutral-300
+        hover:bg-white
         dark:bg-neutral-200
         dark:text-black
       `

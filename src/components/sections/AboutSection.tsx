@@ -45,7 +45,7 @@ export function AboutSection() {
           className="absolute inset-0"
         >
           <Image
-            src="/drawings/001-2025-11-16.jpg"
+            src="/misc/background.png"
             alt="Background"
             fill
             priority
@@ -127,7 +127,7 @@ export function AboutSection() {
       hover:border-white
     "
   >
-    Daily
+    daily
   </Link>
 
   <Link
@@ -140,7 +140,7 @@ export function AboutSection() {
       hover:border-white
     "
   >
-    Work
+    work
   </Link>
 </div>
         </motion.div>
