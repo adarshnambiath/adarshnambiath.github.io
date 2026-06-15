@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal Portfolio
 
-## Getting Started
+A clean, minimal, content-focused portfolio built with Next.js (App Router), TypeScript, TailwindCSS, and Zod. 
 
-First, run the development server:
+This project is architected to be heavily **filesystem-driven**, meaning you rarely need to touch application code to update your portfolio. You can just drop images into folders.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Directory Structure
+
+``` text
+portfolio/
+├── content/
+│   ├── homepage.json         # Controls the homepage layout & section ordering
+│   ├── about.json            # Profile metadata
+│   └── projects/             # Individual project metadata files (.json)
+│       └── biosensor.json
+├── public/
+│   ├── drawings/             # Daily drawing series images go here
+│   ├── galleries/            # Subfolders for masonry galleries (e.g. watercolors/)
+│   └── projects/             # Project cover images and assets
+├── src/
+│   ├── app/                  # Next.js App Router root
+│   ├── components/           # UI Components (SectionRenderer, ProjectSection, etc.)
+│   ├── lib/                  # Content loading logic (loadHomepage.ts, etc.)
+│   └── types/                # Zod schemas & TypeScript definitions
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Content Management Guide
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The goal of this architecture is to make it trivial to update content without writing code.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Adding a New Drawing (Daily Drawings)
+To add a new drawing to your calendar:
+1. Save your image (e.g., `.jpg`, `.png`).
+2. Name it with the date format `YYYY-MM-DD.jpg` (e.g., `2025-01-01.jpg`).
+3. Drop it into the `public/drawings/` folder.
+*The application will automatically detect it, extract the date, sort it, and render it on your GitHub-style calendar grid.*
 
-## Learn More
+### Adding a New Gallery
+1. Create a new folder inside `public/galleries/` (e.g., `public/galleries/ink-washes`).
+2. Drop your images inside this newly created folder.
+3. Open `content/homepage.json` and add a new section pointing to your folder:
+   ```json
+   {
+      "type": "gallery",
+      "folder": "ink-washes",
+      "title": "Ink Washes",
+      "description": "Studies from Summer 2025"
+   }
+   ```
+*The `GallerySection` will automatically scan the folder and generate a masonry grid of the images.*
 
-To learn more about Next.js, take a look at the following resources:
+### Adding Images to an Existing Gallery
+1. Drop the new images into the existing folder in `public/galleries/your-gallery-name/`.
+*They will automatically appear on the website.*
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Adding a New Project
+Projects require slightly more context (links, tech stacks), so they are metadata-driven.
+1. Place any relevant images in `public/projects/`.
+2. Create a new `.json` file inside `content/projects/` (e.g., `content/projects/new-project.json`).
+3. Define the project metadata according to the Zod schema:
+   ```json
+   {
+     "title": "My New Project",
+     "description": "An interactive artwork series.",
+     "technologies": ["Next.js", "Three.js"],
+     "link": "https://github.com/...",
+     "coverImage": "/projects/cover.jpg"
+   }
+   ```
+*The `projects` section automatically loops over all files in `content/projects/` and renders them on the page.*
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How Filesystem Discovery Works
+Instead of relying on hardcoded arrays or giant JSON blobs, this application uses Node.js's native `fs` module to read the filesystem on the server side:
+- **`loadDrawings.ts`**: Scans `public/drawings`, extracts the filename via regex, and matches it to a date.
+- **`loadGallery.ts`**: Scans `public/galleries/[folderName]` and returns image paths array to be piped into `next/image`.
+- **`loadProjects.ts`**: Parses every JSON file inside `content/projects`.
 
-## Deploy on Vercel
+## How Validation Works
+Zod validation is used aggressively at the Loader level (`src/lib/content/*`). 
+If a JSON file is missing required fields (e.g., missing a `coverImage` for a project), the build will fail immediately with a highly descriptive Zod error, preventing broken UIs from shipping to production. 
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## How Homepage Layout is Controlled
+`content/homepage.json` controls what gets rendered and in what order.
+To reorder your sections (e.g., putting Daily Drawings above About), simply move the JSON objects around inside the `sections` array in `content/homepage.json`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+Since this relies on local filesystem reads during Server-Side Rendering (RSC) and Server Generation (SSG), deploying to Vercel requires absolutely no extra configuration. 
+
+1. `npm run dev` to preview locally.
+2. Push to GitHub to trigger a Vercel build. The Next.js build process reads the files out of `public/` and `content/` to statically generate your portfolio pages.

@@ -1,0 +1,19 @@
+{
+  "sections": [
+    {
+      "type": "about"
+    },
+    {
+      "type": "daily-drawings"
+    },
+    {
+      "type": "gallery",
+      "folder": "watercolors",
+      "title": "Watercolor Studies",
+      "description": "Explorations"
+    },
+    {
+      "type": "projects"
+    }
+  ]
+}

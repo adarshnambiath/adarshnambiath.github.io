@@ -1,0 +1,7 @@
+{
+  "title": "Noise & Flow",
+  "description": "A generative artwork series built with WebGL and custom shaders, exploring fluid dynamics.",
+  "technologies": ["Next.js", "Three.js", "GLSL"],
+  "link": "https://github.com",
+  "coverImage": "/placeholder.svg"
+}
