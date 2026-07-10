@@ -1,5 +1,6 @@
 # Rename drawings in the public/drawings directory to include a date based on the drawing number.
 # newly added images must be the number of that drawing, bulk addition is possible, but the number must be unique and not already used by an existing drawing.
+#RUN FROM THE ROOT OF THE PROJECT DIRECTORY WITH: `python3 rename.py`
 from pathlib import Path
 from datetime import datetime, timedelta
 import re
