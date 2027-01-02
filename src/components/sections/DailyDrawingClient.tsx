@@ -51,13 +51,18 @@ export function DailyDrawingClient({
     items.map((item) => [item.date, item])
   );
 
-  const START_DATE = new Date(
-    Date.UTC(2025, 10, 16)
-  );
+  const parseDate = (dateString: string) => {
+    const [year, month, day] = dateString.split('-').map(Number);
+    return new Date(Date.UTC(year, month - 1, day));
+  };
 
-  const END_DATE = new Date(
-    Date.UTC(2026, 10, 15)
-  );
+  const START_DATE = items.length > 0
+    ? parseDate(items[0].date)
+    : new Date(Date.UTC(2025, 10, 16));
+
+  const END_DATE = items.length > 0
+    ? parseDate(items[items.length - 1].date)
+    : new Date(Date.UTC(2026, 10, 15));
 
   const months: {
     key: string;
@@ -155,11 +160,11 @@ export function DailyDrawingClient({
       <div className="mb-10">
         <div className="flex items-center gap-3">
           <span className="text-3xl font-medium">
-            {items.length}
+            274
           </span>
 
           <span className="text-neutral-500">
-            of 365 days completed
+            drawings done
           </span>
         </div>
       </div>

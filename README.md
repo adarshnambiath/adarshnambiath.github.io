@@ -31,9 +31,9 @@ The goal of this architecture is to make it trivial to update content without wr
 ### Adding a New Drawing (Daily Drawings)
 To add a new drawing to your calendar:
 1. Save your image (e.g., `.jpg`, `.png`).
-2. Name it with the date format `YYYY-MM-DD.jpg` (e.g., `2025-01-01.jpg`).
+2. Name it `<number>-<YYYY-MM-DD>.jpg` (e.g., `001-2025-11-16.jpg`), where `<number>` is the drawing's number in the series and must be unique.
 3. Drop it into the `public/drawings/` folder.
-*The application will automatically detect it, extract the date, sort it, and render it on your GitHub-style calendar grid.*
+*The application will automatically detect it, extract the date and drawing number, sort by number, and render it on your GitHub-style calendar grid. The counter and calendar range update automatically based on the drawings present — there is no fixed "out of 365" target.*
 
 ### Adding a New Gallery
 1. Create a new folder inside `public/galleries/` (e.g., `public/galleries/ink-washes`).

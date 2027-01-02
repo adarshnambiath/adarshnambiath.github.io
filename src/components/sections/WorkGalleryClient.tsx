@@ -21,7 +21,7 @@ export function WorkGalleryClient({
       <section>
         <div className="mb-16">
           <h1 className="text-4xl font-light tracking-tight">
-            other work
+            some of my work
           </h1>
         </div>
 

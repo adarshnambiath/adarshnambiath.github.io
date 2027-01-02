@@ -105,7 +105,7 @@ export function AboutSection() {
               tracking-wide
             "
           >
-            trying to make something every day
+            trying to make something
           </p>
           <div
   className="
